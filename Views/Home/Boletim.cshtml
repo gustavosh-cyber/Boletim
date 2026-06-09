@@ -1,0 +1,52 @@
+@{
+    ViewData[Title] = "Boletim Escolar";
+    var listaDisciplinas = ViewBag.Disciplinas as List<string>;
+    var listaNotas = ViewBag.Notas as List<double>;
+    double somaNotas = 0;
+}
+<h2>Boletim de Notas</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Disciplina</th>
+            <th>Nota</th>
+            <th>Status</th>
+            <th>Classificação</th>
+        </th>
+    </thead>
+    <tbody>
+        @if (listaDisciplinas != null && listaNotas != null)
+        {
+            for (int i = 0; i < listaDisciplinas.Count; i++)
+            {
+                double notaAtual = listaNotas[i];
+                somaNotas += notaAtual;
+
+                string Classificação = "";
+                switch (notaAtual)
+                {
+                    case >= 9.0: classificacao = "A"; break;
+                    case >= 7.0: classificacao = "B"; break;
+                    case >= 5.0: classificacao = "C"; break;
+                    default: classificacao = "D"; break;
+                }
+
+                <tr>
+                    <td>@listaDisciplinas[i]</td><td>@notaAtual.ToString("F1")</td> @if (notaAtual >= 6.0)
+                    {
+                        <td class"table-success text-success fw-bold">Aprovado></td>}
+                    else
+                    {
+                        <td class"table-danger text-danger fw-bold">Reprovado</td>}
+                    <td><strong>@classificacao</strong></td></tr>
+                   
+            }
+        }
+    </tbody>
+</table>
+
+@{
+    double mediaGeral = (listaDisciplinas != null && listaDisciplinas.Count > 0) ? (somaNotas / listaDisciplinas.Count) : 0;   
+}
+<p><strong>Média Geral do Aluno: @mediaGeral.ToString("F2")</strong></p>
