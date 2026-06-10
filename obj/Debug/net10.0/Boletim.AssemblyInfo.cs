@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Boletim")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8fd60ede133d0523ac812d9e1dde43ad753959b3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e05933dc2818450cf8f56a76b69b8198bf962c88")]
 [assembly: System.Reflection.AssemblyProductAttribute("Boletim")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Boletim")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
